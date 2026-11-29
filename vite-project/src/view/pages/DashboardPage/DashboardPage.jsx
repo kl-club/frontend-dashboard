@@ -6,10 +6,6 @@ import PeriodoTabs from '../../components/PeriodoTabs/PeriodoTabs.jsx'
 import ProdutosMaisVendidos from '../../components/ProdutosMaisVendidos/ProdutosMaisVendidos.jsx'
 import styles from './DashboardPage.module.css'
 
-function capitalizar(texto) {
-  return texto ? texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase() : ''
-}
-
 export default function DashboardPage() {
   const vm = useDashboardViewModel()
   const { periodos } = vm
@@ -21,10 +17,13 @@ export default function DashboardPage() {
         <PeriodoTabs periodos={periodos.lista} ativo={periodos.ativo} onSelecionar={periodos.selecionar} />
       </header>
 
-      <KpiGrid bloco={vm.kpis} rotuloPeriodo={periodos.info.rotuloTitulo} onTentarNovamente={() => vm.recarregar('kpis')} />
+      <KpiGrid bloco={vm.kpis} periodo={periodos.info} onTentarNovamente={() => vm.recarregar('kpis')} />
 
       <PedidosDashboardTable
         bloco={vm.tabela}
+        titulo={periodos.info.tabela.titulo}
+        selo={periodos.info.tabela.selo}
+        mensagemVazia={periodos.info.tabela.vazio}
         pagina={vm.tabela.pagina}
         tamanho={vm.tabela.tamanho}
         onIrParaPagina={vm.irParaPagina}
@@ -32,10 +31,15 @@ export default function DashboardPage() {
       />
 
       <div className={styles.ladoALado}>
-        <DistribuicaoPagamentos bloco={vm.pagamentos} onTentarNovamente={() => vm.recarregar('pagamentos')} />
+        <DistribuicaoPagamentos
+          bloco={vm.pagamentos}
+          mensagemVazia={periodos.info.vazioPagamentos}
+          onTentarNovamente={() => vm.recarregar('pagamentos')}
+        />
         <ProdutosMaisVendidos
           bloco={vm.produtos}
-          rotuloFiltro={capitalizar(periodos.info.rotulo)}
+          rotuloFiltro={periodos.info.rotuloFiltro}
+          mensagemVazia={periodos.info.vazioProdutos}
           onTentarNovamente={() => vm.recarregar('produtos')}
         />
       </div>

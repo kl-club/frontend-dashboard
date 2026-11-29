@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Painel administrativo do KL Club (`frontend-dashboard`), projeto do 3º semestre de ADS. O funcionário entra com e-mail e senha e acompanha os pedidos: Visão Geral (KPIs, tabela, distribuição de pagamentos e produtos mais vendidos do dia), Pedidos de Hoje (quadro com avançar e recusar) e Histórico. Consome a API real do `backend` (`http://localhost:8080`); não há mais mock.
+Painel administrativo do KL Club (`frontend-dashboard`), projeto do 3º semestre de ADS. O funcionário entra com e-mail e senha e acompanha os pedidos: Visão Geral (KPIs, tabela, distribuição de pagamentos e produtos mais vendidos do dia), Pedidos de Hoje (quadro com avançar e recusar) e Histórico. Consome a API real do `backend` (`http://localhost:8080`). Só os blocos da Visão Geral podem vir de um mock local (`db.json`), enquanto o backend não aceitar os 5 períodos (veja "Origem dos dados do dashboard").
 
 ## Ambiguidade
 
@@ -20,6 +20,8 @@ npm run preview   # serve o build
 
 - Exige Node 20.19+ ou 22.12+ (Vite 8).
 - O endereço da API vem de `VITE_API_URL` (`.env`, fora do git; modelo em `.env.example`). Sem a variável, o `httpClient` usa `http://localhost:8080`.
+- `VITE_DASHBOARD_API_URL` (opcional) muda só a origem da Visão Geral. Com ela apontando para o mock, rode `npm run dev:all` (mock na porta 3001 + front); sem ela, a Visão Geral usa `VITE_API_URL`.
+- Scripts do mock: `npm run api` (só o mock), `npm run dev:all` (mock + front) e `npm run db:reset` (restaura o `db.json` a partir do `db.example.json`).
 - Para rodar, o backend precisa estar no ar com o MySQL e o seed (`../backend/README.md`). Os funcionários do seed usam a senha `Senha@123`.
 - Não há testes automatizados. Valide as mudanças com o backend rodando, no navegador, conferindo os números com o banco.
 
@@ -29,11 +31,13 @@ O código fica em `vite-project/src/`:
 
 | Pasta | Papel |
 |---|---|
-| `model/api/httpClient.js` | Instância do `axios` e `ApiError` (`status`, `codigo`, `message`, `cancelado`) |
+| `model/api/httpClient.js` | `criarHttpClient(baseURL)`, o cliente padrão do `axios` e `ApiError` (`status`, `codigo`, `message`, `cancelado`) |
+| `model/api/dashboardClient.js` | Cliente da Visão Geral: usa `VITE_DASHBOARD_API_URL` e, sem ela, `VITE_API_URL` |
 | `model/services/` | Uma função por rota da API; devolvem os dados como a API manda |
-| `model/constants/` | Enums e rótulos (`pedidos.js`), abas de período (`periodos.js`), rotas e mensagens do login (`auth.js`) |
+| `model/constants/` | Enums e rótulos (`pedidos.js`), abas de período e os textos de cada uma (`periodos.js`), rotas e mensagens do login (`auth.js`) |
 | `model/entities/pedido.js` | Funções puras de formatação (moeda, datas, itens, telefone, rótulos) |
 | `viewmodel/` | Hooks com estado e regras de cada tela; `useBloco` (bloco `{ status, data, error }`) e `usePolling` (30 s) |
+| `mock/`, `db.example.json` | Mock do dashboard (json-server): as 4 rotas `/pedidos/dashboard/*` com os 5 períodos, lendo o `db.json` (gerado do exemplo, fora do git) |
 | `view/` | `pages/`, `layout/AdminLayout`, `components/<Componente>/` (`.jsx` + `.module.css`) e `routes/RotaProtegida` |
 
 Regras de dependência: a View não importa `axios` nem services; o ViewModel não tem JSX; o Model não conhece React. Componentes recebem tudo por props; só as páginas usam ViewModels.
@@ -53,13 +57,13 @@ As rotas, os códigos de erro e as regras completas estão em `../backend/README
 | Tela | Rotas |
 |---|---|
 | Login | `POST /funcionarios/login` com `{ email, senha }` → `{ idFuncionario, nome, email, nivel, ativo }` |
-| Visão Geral | `GET /pedidos/dashboard/kpis`, `/tabela`, `/pagamentos` e `/produtos-mais-vendidos`, sempre com `periodo=HOJE` |
+| Visão Geral | `GET /pedidos/dashboard/kpis`, `/tabela`, `/pagamentos` e `/produtos-mais-vendidos`, com `periodo` = `HOJE`, `ONTEM`, `SEMANA`, `MES` ou `ANO` (o backend atual só aceita `HOJE`) |
 | Pedidos de Hoje | `GET /pedidos/gestao/novos`, `/em-preparo`, `/prontos`, `/concluidos`; `PATCH /pedidos/{id}/avancar` e `/cancelar`, sem corpo |
 | Histórico e selos | `GET /pedidos/historico` com `idPedido`, `nomeUsuario`, `dataInicio`, `dataFim`, `modalidade`, `ordenarPor=valor`, `direcao`, `pagina`, `tamanho` |
 
 - **Erros:** `ProblemDetail` com `codigo`. Conflito na gestão (`409`/`404`), `401` no login e falta de conexão têm textos próprios do front; os demais erros mostram o `detail` da API, ou a mensagem genérica se ele vier vazio.
 - **Datas:** a API manda datas sem fuso, no horário de São Paulo. `lerDataApi` (`model/entities/pedido.js`) acrescenta `-03:00`, para a hora sair igual em qualquer fuso do navegador.
-- **Dinheiro:** número em reais, formatado com `Intl.NumberFormat('pt-BR')`. Percentuais são exibidos inteiros.
+- **Dinheiro:** número em reais, formatado com `Intl.NumberFormat('pt-BR')`. Percentuais da distribuição, de pontos e "via Totem" são exibidos inteiros; variações (`variacao*`) aparecem com até uma casa decimal (`+9,2%`).
 
 ## Regras de tela
 
@@ -73,7 +77,20 @@ As rotas, os códigos de erro e as regras completas estão em `../backend/README
 - **Ranking:** a API devolve até 5 produtos; a tela mostra 3.
 - **Distribuição:** crédito (grafite) e débito (grafite claro) aparecem separados.
 - **Selos:** o item "Pedidos" do menu mostra os pedidos de hoje ainda não concluídos (Novos + Em Preparo + Prontos) e some quando o número é zero; a aba "Pedidos de Hoje" mostra a soma das 4 colunas; a aba "Histórico de Pedidos", o total do histórico. As contagens ficam em `contarHoje` (`useResumoPedidosViewModel`), e o quadro as informa ao layout depois de cada ação (`informarHoje`), sem esperar o polling.
-- As abas de período fora de HOJE, "Novo Pedido" e "Exportar" ficam desabilitados.
+- "Novo Pedido" e "Exportar" ficam desabilitados.
+- **Períodos da Visão Geral:** as 5 abas (HOJE, ONTEM, 7 DIAS, MENSAL, ANUAL) estão ativas e refazem as 4 chamadas com o `periodo` escolhido. Os textos de cada período (títulos dos cartões, legendas de comparação, título e selo da tabela, filtro do ranking, mensagens de vazio) ficam em `model/constants/periodos.js`. Dos cartões, o front só formata o que a API manda; campo `null` some da legenda.
+
+## Origem dos dados do dashboard
+
+Enquanto o backend só aceita `periodo=HOJE`, a Visão Geral lê do mock (`VITE_DASHBOARD_API_URL=http://localhost:3001`), que segue o formato das respostas do backend e aceita os 5 períodos. Para passar ao backend, remova `VITE_DASHBOARD_API_URL` do `.env`: nenhum código muda. O mock serve as mesmas rotas e os mesmos parâmetros (`periodo`, `pagina`, `tamanho`), devolve `PARAMETRO_INVALIDO` para período desconhecido e aceita `?_delay=800` e `?_erro=500` para simular lentidão e falha.
+
+Campos que o backend precisa devolver para os 5 períodos (os quatro primeiros já existem em `kpis`; os demais são novos e todos podem vir `null`):
+
+| Rota | Campos |
+|---|---|
+| `kpis` | `faturamento`, `quantidadePedidos`, `variacaoPedidos`, `ticketMedio`, `ticketMedioAnterior`, `clientesAtendidos` |
+| `kpis` (novos) | `metaFaturamento` (só HOJE), `faturamentoAnterior`, `variacaoFaturamento`, `variacaoTicketMedio`, `percentualTotem`, `clientesNovos` (SEMANA), `clientesFidelizados` (MES), `membrosClube` (ANO) |
+| `tabela`, `pagamentos`, `produtos-mais-vendidos` | Mesmo formato de HOJE, calculado para o período |
 
 ## Git
 
@@ -83,7 +100,7 @@ As rotas, os códigos de erro e as regras completas estão em `../backend/README
 
 ## Estado atual
 
-- Integração com o backend concluída em 04/11/2026, com o mock (`mock/`, `db.example.json`) removido. As dependências `json-server` e `concurrently` continuam no `package.json`, sem uso, por decisão do responsável.
+- Integração com o backend concluída em 04/11/2026. O mock voltou só para a Visão Geral (`mock/`, `db.example.json`, scripts `api`, `dev:all` e `db:reset`), usando o `json-server` e o `concurrently` que já estavam no `package.json`.
 - Em modo dev, o `StrictMode` dispara cada efeito duas vezes, e a primeira leva de requisições é abortada. A aba Network mostra essas requisições como canceladas (a extensão do Chrome as exibe como `503`); não são erros da API.
 - O `detail` de alguns erros de parâmetro cita o nome técnico do campo (ex.: "O idPedido é inválido").
 - Sem token, um funcionário desativado com a sessão aberta continua no painel até fechar a aba.
