@@ -133,6 +133,16 @@ export function formatarVariacao(percentual) {
   return `${n > 0 ? '+' : '−'}${Math.abs(n)}%`
 }
 
+const percentualFino = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
+
+/** 9.2 → "+9,2%"; 12 → "+12%"; -3.5 → "−3,5%"; 0 → "0%"; null → null. Até uma casa decimal. */
+export function formatarVariacaoFina(percentual) {
+  if (!ehNumero(percentual)) return null
+  const arredondado = Math.round(percentual * 10) / 10
+  if (arredondado === 0) return '0%'
+  return `${arredondado > 0 ? '+' : '−'}${percentualFino.format(Math.abs(arredondado))}%`
+}
+
 /** 40.4 → "40%". */
 export function formatarPercentual(percentual) {
   return ehNumero(percentual) ? `${Math.round(percentual)}%` : TRACO

@@ -58,6 +58,22 @@
   animation: pulsar 1.6s ease-in-out infinite;
 }
 
+.consolidado {
+  background: var(--verde-100);
+  color: var(--verde-700);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.consolidado::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--verde-500);
+}
+
 .auto {
   background: var(--verde-100);
   color: var(--verde-700);

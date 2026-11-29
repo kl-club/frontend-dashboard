@@ -36,7 +36,7 @@ function Barra({ item }) {
   )
 }
 
-export default function DistribuicaoPagamentos({ bloco, onTentarNovamente }) {
+export default function DistribuicaoPagamentos({ bloco, mensagemVazia = 'Nenhum pagamento hoje ainda', onTentarNovamente }) {
   const itens = bloco.data?.formasPagamento ?? []
   return (
     <Painel titulo="Distribuição de Pagamentos" icone="grafico" ocupado={bloco.status === 'loading'}>
@@ -56,7 +56,7 @@ export default function DistribuicaoPagamentos({ bloco, onTentarNovamente }) {
         )}
         {bloco.status === 'success' &&
           (itens.length === 0 ? (
-            <EstadoBloco mensagem="Nenhum pagamento hoje ainda" />
+            <EstadoBloco mensagem={mensagemVazia} />
           ) : (
             <ul className={styles.lista}>
               {itens.map((item) => (

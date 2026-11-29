@@ -70,8 +70,20 @@ function LinhaPedido({ pedido }) {
   )
 }
 
-/** Tabela "Pedidos" do dashboard. Recebe o bloco `{ status, data, error }` e a paginação. */
-export default function PedidosDashboardTable({ bloco, pagina, tamanho, onIrParaPagina, onTentarNovamente }) {
+/**
+ * Tabela de pedidos do dashboard. Recebe o bloco `{ status, data, error }`, a paginação e os textos do
+ * período: `titulo`, `selo` (`{ texto, tom, icone }`) e `mensagemVazia`.
+ */
+export default function PedidosDashboardTable({
+  bloco,
+  pagina,
+  tamanho,
+  titulo = 'Pedidos',
+  selo = { texto: 'Ao vivo', tom: 'ao-vivo' },
+  mensagemVazia = 'Nenhum pedido hoje ainda',
+  onIrParaPagina,
+  onTentarNovamente,
+}) {
   const envelope = bloco.data
   const pedidos = envelope?.conteudo ?? []
   const carregando = bloco.status === 'loading'
@@ -94,11 +106,20 @@ export default function PedidosDashboardTable({ bloco, pagina, tamanho, onIrPara
     ) : null
 
   return (
-    <Painel titulo="Pedidos" extra={<Chip tom="ao-vivo">Ao vivo</Chip>} rodape={rodape} ocupado={carregando || bloco.recarregando}>
+    <Painel
+      titulo={titulo}
+      extra={
+        <Chip tom={selo.tom} icone={selo.icone}>
+          {selo.texto}
+        </Chip>
+      }
+      rodape={rodape}
+      ocupado={carregando || bloco.recarregando}
+    >
       {bloco.status === 'error' ? (
         <EstadoBloco tipo="erro" mensagem={bloco.error?.message} acao={onTentarNovamente} />
       ) : vazio ? (
-        <EstadoBloco mensagem="Nenhum pedido hoje ainda" />
+        <EstadoBloco mensagem={mensagemVazia} />
       ) : (
         <div className={`${styles.rolagem} ${bloco.recarregando ? styles.recarregando : ''}`}>
           <table className={styles.tabela}>

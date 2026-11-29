@@ -45,15 +45,24 @@ export function paraApiError(erro) {
   })
 }
 
-const httpClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080',
-  timeout: 15_000,
-  headers: { Accept: 'application/json' },
-})
+export const URL_API = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
 
-httpClient.interceptors.response.use(
-  (resposta) => resposta,
-  (erro) => Promise.reject(paraApiError(erro)),
-)
+/** Cliente axios para uma origem, com o tratamento de erro padrão (`ApiError`). */
+export function criarHttpClient(baseURL) {
+  const cliente = axios.create({
+    baseURL,
+    timeout: 15_000,
+    headers: { Accept: 'application/json' },
+  })
+
+  cliente.interceptors.response.use(
+    (resposta) => resposta,
+    (erro) => Promise.reject(paraApiError(erro)),
+  )
+
+  return cliente
+}
+
+const httpClient = criarHttpClient(URL_API)
 
 export default httpClient

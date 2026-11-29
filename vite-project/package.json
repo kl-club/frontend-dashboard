@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "node mock/server.js",
+    "dev:all": "concurrently -k -n api,web -c green,cyan \"npm:api\" \"npm:dev\"",
+    "db:reset": "node mock/banco.js",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "axios": "^1.20.0",
+    "docker": "^1.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.4"

@@ -9,7 +9,7 @@ export const TAMANHO_PAGINA_TABELA = 4
 
 /**
  * ViewModel da Visão Geral (T1). Cada bloco carrega e falha de forma independente.
- * O `periodo` é enviado em todas as chamadas (nesta sprint, sempre HOJE).
+ * O `periodo` é enviado em todas as chamadas (HOJE, ONTEM, SEMANA, MES ou ANO).
  */
 export function useDashboardViewModel(periodoInicial = PERIODO_PADRAO) {
   const [periodo, setPeriodo] = useState(() =>

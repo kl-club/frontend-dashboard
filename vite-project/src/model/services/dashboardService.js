@@ -1,6 +1,7 @@
-import httpClient from '../api/httpClient.js'
+import httpClient from '../api/dashboardClient.js'
 
-// Dashboard (GET /pedidos/dashboard/*). Todas as chamadas enviam `periodo` (a API só aceita HOJE).
+// Dashboard (GET /pedidos/dashboard/*). Todas as chamadas enviam `periodo` (HOJE, ONTEM, SEMANA, MES ou ANO).
+// A origem vem de `dashboardClient` (mock ou backend, conforme o .env).
 
 export async function buscarKpis({ periodo }, signal) {
   const { data } = await httpClient.get('/pedidos/dashboard/kpis', { params: { periodo }, signal })
