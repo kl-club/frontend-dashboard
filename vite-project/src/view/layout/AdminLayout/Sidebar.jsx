@@ -2,10 +2,6 @@ import { NavLink } from 'react-router-dom'
 import Icone from '../../components/Icone/Icone.jsx'
 import styles from './Sidebar.module.css'
 
-const EM_BREVE = [
-  { id: 'club', rotulo: 'KL CLUB', icone: 'clube' },
-]
-
 function classeLink({ isActive }) {
   return isActive ? `${styles.item} ${styles.ativo}` : styles.item
 }
@@ -49,15 +45,12 @@ export default function Sidebar({ id, aberta, badgePedidos, onNavegar, onSair })
               <span className={styles.rotulo}>Cardápio</span>
             </NavLink>
           </li>
-          {EM_BREVE.map((item) => (
-            <li key={item.id}>
-              <span className={`${styles.item} ${styles.desabilitado}`} aria-disabled="true" title={`${item.rotulo} — em breve`}>
-                <Icone nome={item.icone} tamanho={20} />
-                <span className={styles.rotulo}>{item.rotulo}</span>
-                <span className={styles.emBreve}>Em breve</span>
-              </span>
-            </li>
-          ))}
+          <li>
+            <NavLink to="/club" className={classeLink} title="KL CLUB" onClick={onNavegar}>
+              <Icone nome="clube" tamanho={20} />
+              <span className={styles.rotulo}>KL CLUB</span>
+            </NavLink>
+          </li>
           <li>
             <NavLink to="/clientes" className={classeLink} title="Clientes" onClick={onNavegar}>
               <Icone nome="clientes" tamanho={20} />

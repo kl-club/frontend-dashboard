@@ -191,6 +191,19 @@ const CAMINHOS = {
       <path d="M17.5 14v7M14 17.5h7" />
     </>
   ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
+  presente: (
+    <>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M5 12v8h14v-8M12 8v12" />
+      <path d="M12 8c-1-3-4-4-5-2.5S9 8 12 8Zm0 0c1-3 4-4 5-2.5S15 8 12 8Z" />
+    </>
+  ),
   totem: (
     <>
       <rect x="7" y="3" width="10" height="13" rx="1.5" />
