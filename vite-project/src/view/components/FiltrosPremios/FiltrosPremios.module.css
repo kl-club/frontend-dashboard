@@ -1,0 +1,86 @@
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opcao:hover {
+  background: var(--cinza-50);
+}
+
+.opcaoAtiva,
+.opcaoAtiva:hover {
+  background: var(--verde-900);
+  border-color: var(--verde-900);
+  color: var(--branco);
+}
+
+.quantidade {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--cinza-100);
+  color: var(--cinza-600);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.opcaoAtiva .quantidade {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--branco);
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.botoes > button {
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+@media (max-width: 767px) {
+  .botoes > button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,104 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comAdorno {
+  position: relative;
+  display: block;
+}
+
+.iconePontos {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--pontos);
+  pointer-events: none;
+}
+
+/* Duas classes para vencer o estilo comum do CampoModal, qualquer que seja a ordem do CSS. */
+.entradaPontos.entradaPontos {
+  padding-left: 40px;
+  border-color: #f0c9a4;
+  color: #b4530a;
+  font-weight: 700;
+}
+
+.entradaPontos.entradaPontos:focus-visible {
+  border-color: var(--pontos);
+  box-shadow: 0 0 0 3px rgba(232, 117, 26, 0.25);
+}
+
+.exemplo {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--pontos-bg);
+  color: #b4530a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.status {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--borda);
+}
+
+.status legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.radios {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde-700);
+}
+
+.mensagem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-claro);
+  color: var(--danger-escuro);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tentar {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
