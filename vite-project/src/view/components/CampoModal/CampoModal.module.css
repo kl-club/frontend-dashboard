@@ -1,0 +1,94 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  min-width: 0;
+}
+
+.rotulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.obrigatorio {
+  color: var(--danger);
+}
+
+/* Estilo comum dos controles: use `className={estilos.controle}` ou as classes globais abaixo. */
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--cinza-300);
+  background: var(--verde-50);
+  color: var(--texto);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.campo textarea {
+  padding: 10px 14px;
+  min-height: 84px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.45;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--cinza-400);
+}
+
+.campo input:hover:not(:disabled),
+.campo select:hover:not(:disabled),
+.campo textarea:hover:not(:disabled) {
+  border-color: var(--cinza-400);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  border-color: var(--verde-600);
+  background: var(--branco);
+  box-shadow: var(--foco);
+}
+
+.campo input:disabled,
+.campo select:disabled,
+.campo textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.campo [aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 3px rgba(201, 58, 58, 0.25);
+}
+
+.erro {
+  color: var(--danger-escuro);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dica {
+  color: var(--texto-fraco);
+  font-size: 12px;
+}

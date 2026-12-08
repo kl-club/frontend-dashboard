@@ -1,0 +1,121 @@
+.dialogo {
+  width: min(var(--largura-modal, 640px), calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra-alta);
+  overflow: hidden;
+}
+
+.dialogo::backdrop {
+  background: rgba(10, 30, 22, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.caixa {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+}
+
+.cabecalho {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--cinza-50);
+}
+
+.icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--verde-100);
+  color: var(--verde-700);
+}
+
+.titulos {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 13px;
+  margin-top: 1px;
+}
+
+.fechar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  color: var(--texto-suave);
+}
+
+.fechar:not(:disabled):hover {
+  background: var(--cinza-100);
+  color: var(--texto);
+}
+
+.fechar:disabled {
+  opacity: 0.5;
+}
+
+.corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px;
+}
+
+.rodape {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--borda);
+  background: var(--cinza-50);
+}
+
+.rodape > button {
+  flex: 0 0 auto;
+  min-width: 120px;
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 479px) {
+  .cabecalho,
+  .corpo,
+  .rodape {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .rodape > button {
+    flex: 1;
+    min-width: 0;
+  }
+}
