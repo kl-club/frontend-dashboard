@@ -170,6 +170,27 @@ const CAMINHOS = {
       <path d="M12 10v4.5M12 17.2v.1" />
     </>
   ),
+  sacola: (
+    <>
+      <path d="M5 8h14l-1 12H6L5 8Z" />
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+    </>
+  ),
+  chama: <path d="M12 3s5.5 4 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.2 1.5 1 2.5 2 2.5C10 8.5 11 5.5 12 3Z" />,
+  editar: (
+    <>
+      <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+      <path d="m14.5 7.5 3 3" />
+    </>
+  ),
+  categoria: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <path d="M17.5 14v7M14 17.5h7" />
+    </>
+  ),
   totem: (
     <>
       <rect x="7" y="3" width="10" height="13" rx="1.5" />

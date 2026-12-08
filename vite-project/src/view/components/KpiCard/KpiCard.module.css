@@ -56,3 +56,22 @@
 .negativo {
   color: var(--danger);
 }
+
+/* Variações de tom (ícone + valor) */
+.tom-verde .valor {
+  color: var(--verde-700);
+}
+
+.tom-laranja .icone {
+  background: var(--pontos-bg);
+  color: var(--pontos);
+}
+
+.tom-laranja .valor {
+  color: #b4530a;
+}
+
+.tom-neutro .icone {
+  background: var(--cinza-100);
+  color: var(--cinza-600);
+}

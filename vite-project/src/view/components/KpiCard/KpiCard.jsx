@@ -5,10 +5,11 @@ import styles from './KpiCard.module.css'
 /**
  * Cartão de KPI. `apoio` é a linha de baixo; quando ausente, é ocultada.
  * `tomApoio`: positivo | negativo | neutro.
+ * `tom` (opcional) colore o ícone e o valor: verde | laranja | neutro. Sem `tom`, o visual padrão.
  */
-export default function KpiCard({ titulo, valor, apoio, tomApoio = 'neutro', icone, carregando = false }) {
+export default function KpiCard({ titulo, valor, apoio, tomApoio = 'neutro', icone, tom, carregando = false }) {
   return (
-    <article className={styles.cartao} aria-busy={carregando || undefined}>
+    <article className={`${styles.cartao} ${tom ? (styles[`tom-${tom}`] ?? '') : ''}`} aria-busy={carregando || undefined}>
       <header className={styles.topo}>
         <h3 className={styles.titulo}>{titulo}</h3>
         {icone && (

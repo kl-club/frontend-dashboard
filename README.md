@@ -1,6 +1,6 @@
 # frontend-dashboard
 
-Painel administrativo de pedidos do KL Club (Visão Geral, Pedidos de Hoje e Histórico) feito com **React 19 + Vite**. Consome a API do [backend](../backend) em `http://localhost:8080`.
+Painel administrativo de pedidos do KL Club (Visão Geral, Pedidos de Hoje, Histórico, Clientes e Cardápio) feito com **React 19 + Vite**. Consome a API do [backend](../backend) em `http://localhost:8080`.
 
 O código fica na pasta [`vite-project/`](vite-project/).
 
@@ -28,7 +28,9 @@ Para ver a Visão Geral com os 5 filtros (Hoje, Ontem, 7 dias, Mensal e Anual) a
 
 Abra **http://localhost:5173** e entre com um funcionário dos dados de exemplo, por exemplo `juliana.ribeiro@klclub.com.br` com a senha `Senha@123`.
 
-Telas: `/login`, `/dashboard`, `/pedidos/hoje` e `/pedidos/historico`.
+Telas: `/login`, `/dashboard`, `/pedidos/hoje`, `/pedidos/historico`, `/clientes` e `/cardapio`.
+
+A tela de Clientes usa `GET /usuarios` do backend. A tela de Cardápio usa `/produtos` e `/categorias` (listar, cadastrar, editar e ligar/desligar a disponibilidade dos produtos; listar e criar categorias).
 
 ## Variáveis de ambiente
 

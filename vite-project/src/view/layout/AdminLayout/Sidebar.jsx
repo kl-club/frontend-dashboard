@@ -3,9 +3,7 @@ import Icone from '../../components/Icone/Icone.jsx'
 import styles from './Sidebar.module.css'
 
 const EM_BREVE = [
-  { id: 'cardapio', rotulo: 'Cardápio', icone: 'cardapio' },
   { id: 'club', rotulo: 'KL CLUB', icone: 'clube' },
-  { id: 'clientes', rotulo: 'Clientes', icone: 'clientes' },
 ]
 
 function classeLink({ isActive }) {
@@ -45,6 +43,12 @@ export default function Sidebar({ id, aberta, badgePedidos, onNavegar, onSair })
               )}
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/cardapio" className={classeLink} title="Cardápio" onClick={onNavegar}>
+              <Icone nome="cardapio" tamanho={20} />
+              <span className={styles.rotulo}>Cardápio</span>
+            </NavLink>
+          </li>
           {EM_BREVE.map((item) => (
             <li key={item.id}>
               <span className={`${styles.item} ${styles.desabilitado}`} aria-disabled="true" title={`${item.rotulo} — em breve`}>
@@ -54,6 +58,12 @@ export default function Sidebar({ id, aberta, badgePedidos, onNavegar, onSair })
               </span>
             </li>
           ))}
+          <li>
+            <NavLink to="/clientes" className={classeLink} title="Clientes" onClick={onNavegar}>
+              <Icone nome="clientes" tamanho={20} />
+              <span className={styles.rotulo}>Clientes</span>
+            </NavLink>
+          </li>
         </ul>
       </nav>
 
