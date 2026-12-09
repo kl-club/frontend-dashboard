@@ -46,6 +46,12 @@ export default function Sidebar({ id, aberta, badgePedidos, onNavegar, onSair })
             </NavLink>
           </li>
           <li>
+            <NavLink to="/combos" className={classeLink} title="Combos" onClick={onNavegar}>
+              <Icone nome="sacola" tamanho={20} />
+              <span className={styles.rotulo}>Combos</span>
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/club" className={classeLink} title="KL CLUB" onClick={onNavegar}>
               <Icone nome="clube" tamanho={20} />
               <span className={styles.rotulo}>KL CLUB</span>

@@ -1,6 +1,6 @@
 # frontend-dashboard
 
-Painel administrativo de pedidos do KL Club (Visão Geral, Pedidos de Hoje, Histórico, Clientes, Cardápio e KL CLUB) feito com **React 19 + Vite**. Consome a API do [backend](../backend) em `http://localhost:8080`.
+Painel administrativo de pedidos do KL Club (Visão Geral, Pedidos de Hoje, Histórico, Clientes, Cardápio, Combos e KL CLUB) feito com **React 19 + Vite**. Consome a API do [backend](../backend) em `http://localhost:8080`.
 
 O código fica na pasta [`vite-project/`](vite-project/).
 
@@ -30,7 +30,7 @@ Abra **http://localhost:5173** e entre com um funcionário dos dados de exemplo,
 
 Telas: `/login`, `/dashboard`, `/pedidos/hoje`, `/pedidos/historico`, `/clientes`, `/cardapio` e `/club`.
 
-A tela de Clientes usa `GET /usuarios` do backend. A tela de Cardápio usa `/produtos` e `/categorias` (listar, cadastrar, editar e ligar/desligar a disponibilidade dos produtos; listar e criar categorias). A tela do KL CLUB usa `/recompensas` (listar, cadastrar, editar e ativar/desativar os prêmios trocados por pontos) e `/produtos` para escolher o produto do prêmio.
+A tela de Clientes usa `GET /usuarios` do backend. A tela de Cardápio usa `/produtos` e `/categorias` (listar, cadastrar, editar e ligar/desligar a disponibilidade dos produtos; listar e criar categorias). A tela de Combos usa `/combos` (listar, cadastrar, editar a composição e ativar/desativar), `/produtos` e `/categorias`. A tela do KL CLUB usa `/recompensas` (listar, cadastrar, editar e ativar/desativar os prêmios trocados por pontos) e `/produtos` para escolher o produto do prêmio.
 
 ## Variáveis de ambiente
 

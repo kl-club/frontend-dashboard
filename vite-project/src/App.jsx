@@ -7,6 +7,7 @@ import HistoricoTab from './view/pages/PedidosPage/HistoricoTab.jsx'
 import LoginPage from './view/pages/LoginPage/LoginPage.jsx'
 import CardapioPage from './view/pages/CardapioPage/CardapioPage.jsx'
 import ClubPage from './view/pages/ClubPage/ClubPage.jsx'
+import CombosPage from './view/pages/CombosPage/CombosPage.jsx'
 import ClientesPage from './view/pages/ClientesPage/ClientesPage.jsx'
 import RotaProtegida from './view/routes/RotaProtegida.jsx'
 
@@ -19,6 +20,7 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/cardapio" element={<CardapioPage />} />
+            <Route path="/combos" element={<CombosPage />} />
             <Route path="/club" element={<ClubPage />} />
             <Route path="/clientes" element={<ClientesPage />} />
             <Route path="/pedidos" element={<PedidosPage />}>
