@@ -2,7 +2,7 @@ import { ROTULO_SEM_CADASTRO, STATUS } from '../../../model/constants/pedidos.js
 import {
   formatarCodigo,
   formatarInteiro,
-  formatarItens,
+  formatarItensEcombos,
   formatarMoeda,
   formatarPontos,
 } from '../../../model/entities/pedido.js'
@@ -31,7 +31,7 @@ function LinhasEsqueleto({ quantidade }) {
 /** Linha da tabela: `{ idPedido, statusPedido, nomeUsuario, itens, formaPagamento, valorTotal, pontosGerados }`. */
 function LinhaPedido({ pedido }) {
   const cancelado = pedido.statusPedido === STATUS.CANCELADO
-  const itens = formatarItens(pedido.itens)
+  const itens = formatarItensEcombos(pedido)
   const temCliente = Boolean(pedido.nomeUsuario)
   return (
     <tr className={`${styles.linha} ${cancelado ? styles.cancelado : ''}`}>

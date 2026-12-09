@@ -1,6 +1,8 @@
 import { ROTULO_SEM_CADASTRO, STATUS } from '../../../model/constants/pedidos.js'
 import {
+  descreverComposicao,
   formatarCodigo,
+  formatarCombo,
   formatarItem,
   formatarMoeda,
   formatarPontos,
@@ -61,7 +63,20 @@ export default function CartaoPedido({ pedido, lista, tom, acoes, ocupado = fals
           <li key={`${item.idProduto ?? item.nome}-${i}`} className={styles.item}>
             <span>{formatarItem(item)}</span>
             {mostrarValorItem && typeof item.valorTotal === 'number' && (
-              <span className={`${styles.valorItem} tabular`}>{formatarMoeda(item.valorTotal)}</span>
+              <span className={`${styles.valorItem} tabular`}>
+                {item.recompensa === true ? 'Grátis' : formatarMoeda(item.valorTotal)}
+              </span>
+            )}
+          </li>
+        ))}
+        {(pedido.combos ?? []).map((combo, i) => (
+          <li key={`combo-${combo.idCombo ?? combo.nome}-${i}`} className={styles.item}>
+            <span>
+              {formatarCombo(combo)}
+              <small className={styles.composicao}>{descreverComposicao(combo)}</small>
+            </span>
+            {mostrarValorItem && typeof combo.valorTotal === 'number' && (
+              <span className={`${styles.valorItem} tabular`}>{formatarMoeda(combo.valorTotal)}</span>
             )}
           </li>
         ))}

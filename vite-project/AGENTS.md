@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Painel administrativo do KL Club (`frontend-dashboard`), projeto do 3º semestre de ADS. O funcionário entra com e-mail e senha e acompanha os pedidos: Visão Geral (KPIs, tabela, distribuição de pagamentos e produtos mais vendidos do dia), Pedidos de Hoje (quadro com avançar e recusar), Histórico, Clientes, Cardápio (cadastro de produtos e categorias) e KL CLUB (prêmios trocados por pontos). Consome a API real do `backend` (`http://localhost:8080`). Só os blocos da Visão Geral podem vir de um mock local (`db.json`), enquanto o backend não aceitar os 5 períodos (veja "Origem dos dados do dashboard").
+Painel administrativo do KL Club (`frontend-dashboard`), projeto do 3º semestre de ADS. O funcionário entra com e-mail e senha e acompanha os pedidos: Visão Geral (KPIs, tabela, distribuição de pagamentos e produtos mais vendidos do dia), Pedidos de Hoje (quadro com avançar e recusar), Histórico, Clientes, Cardápio (cadastro de produtos e categorias) e KL CLUB (prêmios trocados por pontos). Consome a API real do `backend` (`http://localhost:8080`). Todos os blocos da Visão Geral vêm da API, nos 5 períodos.
 
 ## Ambiguidade
 
@@ -20,8 +20,6 @@ npm run preview   # serve o build
 
 - Exige Node 20.19+ ou 22.12+ (Vite 8).
 - O endereço da API vem de `VITE_API_URL` (`.env`, fora do git; modelo em `.env.example`). Sem a variável, o `httpClient` usa `http://localhost:8080`.
-- `VITE_DASHBOARD_API_URL` (opcional) muda só a origem da Visão Geral. Com ela apontando para o mock, rode `npm run dev:all` (mock na porta 3001 + front); sem ela, a Visão Geral usa `VITE_API_URL`.
-- Scripts do mock: `npm run api` (só o mock), `npm run dev:all` (mock + front) e `npm run db:reset` (restaura o `db.json` a partir do `db.example.json`).
 - Para rodar, o backend precisa estar no ar com o MySQL e o seed (`../backend/README.md`). Os funcionários do seed usam a senha `Senha@123`.
 - Não há testes automatizados. Valide as mudanças com o backend rodando, no navegador, conferindo os números com o banco.
 
@@ -32,14 +30,12 @@ O código fica em `vite-project/src/`:
 | Pasta | Papel |
 |---|---|
 | `model/api/httpClient.js` | `criarHttpClient(baseURL)`, o cliente padrão do `axios` e `ApiError` (`status`, `codigo`, `erros`, `message`, `cancelado`) |
-| `model/api/dashboardClient.js` | Cliente da Visão Geral: usa `VITE_DASHBOARD_API_URL` e, sem ela, `VITE_API_URL` |
 | `model/services/` | Uma função por rota da API; devolvem os dados como a API manda |
 | `model/constants/` | Enums e rótulos (`pedidos.js`), abas de período e os textos de cada uma (`periodos.js`), rotas e mensagens do login (`auth.js`) |
-| `model/entities/pedido.js` | Funções puras de formatação (moeda, datas, itens, telefone, rótulos) |
+| `model/entities/pedido.js` | Funções puras de formatação (moeda, datas, itens, telefone, rótulos). Item com `recompensa: true` (trocado por pontos no totem, preço 0) aparece como "1× Nome (resgate)" e, no cartão da gestão, com valor "Grátis" |
 | `model/entities/recompensa.js` | Funções puras do KL CLUB: código `#PRM-010`, validação do formulário (espelha o `RecompensaRequestDTO`, 1 a 100.000 pontos), produtos elegíveis, busca e filtros |
 | `model/entities/produto.js` | Funções puras do Cardápio: código `#PRD-01`, validação do formulário (espelha o `ProdutoRequestDTO` e o `CategoriaRequestDTO`), busca, filtros e paginação |
 | `viewmodel/` | Hooks com estado e regras de cada tela; `useBloco` (bloco `{ status, data, error }`) e `usePolling` (30 s) |
-| `mock/`, `db.example.json` | Mock do dashboard (json-server): as 4 rotas `/pedidos/dashboard/*` com os 5 períodos, lendo o `db.json` (gerado do exemplo, fora do git) |
 | `view/` | `pages/`, `layout/AdminLayout`, `components/<Componente>/` (`.jsx` + `.module.css`) e `routes/RotaProtegida` |
 
 Regras de dependência: a View não importa `axios` nem services; o ViewModel não tem JSX; o Model não conhece React. Componentes recebem tudo por props; só as páginas usam ViewModels.
@@ -59,7 +55,7 @@ As rotas, os códigos de erro e as regras completas estão em `../backend/README
 | Tela | Rotas |
 |---|---|
 | Login | `POST /funcionarios/login` com `{ email, senha }` → `{ idFuncionario, nome, email, nivel, ativo }` |
-| Visão Geral | `GET /pedidos/dashboard/kpis`, `/tabela`, `/pagamentos` e `/produtos-mais-vendidos`, com `periodo` = `HOJE`, `ONTEM`, `SEMANA`, `MES` ou `ANO` (o backend atual só aceita `HOJE`) |
+| Visão Geral | `GET /pedidos/dashboard/kpis`, `/tabela`, `/pagamentos` e `/produtos-mais-vendidos`, com `periodo` = `HOJE`, `ONTEM`, `SEMANA` (segunda até hoje), `MES` ou `ANO` (do início até hoje). `kpis` traz `faturamentoAnterior`, `variacaoFaturamento` e `variacaoTicketMedio`, além dos números do período; a comparação é com ontem inteiro (HOJE), anteontem (ONTEM) ou os mesmos dias do período anterior (SEMANA, MES, ANO) |
 | Pedidos de Hoje | `GET /pedidos/gestao/novos`, `/em-preparo`, `/prontos`, `/concluidos`; `PATCH /pedidos/{id}/avancar` e `/cancelar`, sem corpo |
 | Histórico e selos | `GET /pedidos/historico` com `idPedido`, `nomeUsuario`, `dataInicio`, `dataFim`, `modalidade`, `ordenarPor=valor`, `direcao`, `pagina`, `tamanho` |
 | Clientes | `GET /usuarios` → lista com todos os clientes, cada um `{ idUsuario, nome, cpf, telefone, pedidos }` com todos os pedidos e itens; sem paginação, busca nem totais (veja "Estado atual") |
@@ -79,26 +75,15 @@ As rotas, os códigos de erro e as regras completas estão em `../backend/README
 - **Recusar** pede confirmação e chama `cancelar`; o texto não fala em estorno.
 - **Conflito:** `409` ou `404` numa ação mostra "Este pedido já foi atualizado por outra pessoa" e recarrega as quatro listas. Dois "avançar" simultâneos movem o pedido duas etapas sem erro (comportamento aceito na spec).
 - **Atualização automática** a cada 30 s, pausada com a aba oculta e durante uma ação.
-- **Ranking:** a API devolve até 5 produtos; a tela mostra 3.
+- **Ranking:** a API devolve até 5 itens entre produtos e combos; a tela mostra 3. O combo traz `tipo: "COMBO"`, `idCombo` e `idProduto` nulo, e aparece com o selo "Combo" (a chave React é `tipo-id`).
+- **Combos nos pedidos:** o pedido traz `combos` (`nome`, `quantidade`, `valorTotal`, `produtos` com a cópia da compra). O cartão da gestão mostra o combo como linha própria, com a composição abaixo; as tabelas da Visão Geral e do Histórico o listam junto dos itens (`formatarItensEcombos`). Não há tela de cadastro de combos (use o Swagger).
 - **Distribuição:** crédito (grafite) e débito (grafite claro) aparecem separados.
 - **Selos:** o item "Pedidos" do menu mostra os pedidos de hoje ainda não concluídos (Novos + Em Preparo + Prontos) e some quando o número é zero; a aba "Pedidos de Hoje" mostra a soma das 4 colunas; a aba "Histórico de Pedidos", o total do histórico. As contagens ficam em `contarHoje` (`useResumoPedidosViewModel`), e o quadro as informa ao layout depois de cada ação (`informarHoje`), sem esperar o polling.
 - "Novo Pedido" e "Exportar" ficam desabilitados.
 - **Clientes** (`/clientes`): uma única chamada a `GET /usuarios` alimenta a tela. No cabeçalho, o total de clientes; abaixo, 3 cartões (pontos acumulados no mês, ticket médio fidelizado e taxa de retorno em 30 dias, com `tom` laranja, neutro e verde no `KpiCard`) e a tabela paginada (10 por página), com o CPF parcialmente oculto. A busca (nome, telefone, CPF ou ID) filtra na hora e volta para a página 1. "Ver detalhes" abre o `ClienteDetalhes` com os pedidos do cliente. Em erro, os cartões mostram "—" e a mensagem aparece na tabela.
 - **Cardápio** (`/cardapio`, item "Cardápio" do menu): `GET /produtos` e `GET /categorias` alimentam a tela. No cabeçalho, o total de itens; abaixo, a busca (nome, descrição ou código: `#PRD-01`, `PRD01` ou `1`), o painel de filtros (categoria, com a contagem de produtos de cada uma, e disponibilidade) e a tabela paginada (10 por página). Busca e filtros voltam para a página 1. O toggle da linha chama `PATCH .../disponibilidade`. "Novo produto" e "Editar" abrem o `ProdutoModal`, que valida antes de enviar e, se a disponibilidade escolhida for diferente da que a API devolveu, faz o `PATCH` em seguida. "Nova categoria" abre o `CategoriaModal`. Nomes repetidos (`PRODUTO_NOME_EXISTENTE`, `CATEGORIA_NOME_EXISTENTE`) aparecem no campo do nome; `PRODUTO_NAO_ENCONTRADO` e `CATEGORIA_NAO_ENCONTRADA` recarregam as listas. Depois de cada ação, a lista local recebe o produto devolvido pela API, sem recarregar tudo, e um `Aviso` confirma o resultado.
 - **KL CLUB** (`/club`, item "KL CLUB" do menu): `usePremiosViewModel` carrega `GET /recompensas` e `GET /produtos` (para escolher o produto do prêmio). No topo, o total de prêmios ativos; abaixo, busca (nome ou código `#PRM-010`), filtros de status e categoria e os cartões (`PremioCard`) paginados (6 por página). "Novo prêmio" e "Editar" abrem o `PremioModal`; o status muda por `PATCH .../ativo`. `RECOMPENSA_JA_CADASTRADA` e `PRODUTO_NAO_ENCONTRADO` aparecem no campo do produto; `RECOMPENSA_NAO_ENCONTRADA` recarrega as listas.
-- **Períodos da Visão Geral:** as 5 abas (HOJE, ONTEM, 7 DIAS, MENSAL, ANUAL) estão ativas e refazem as 4 chamadas com o `periodo` escolhido. Os textos de cada período (títulos dos cartões, legendas de comparação, título e selo da tabela, filtro do ranking, mensagens de vazio) ficam em `model/constants/periodos.js`. Dos cartões, o front só formata o que a API manda; campo `null` some da legenda.
-
-## Origem dos dados do dashboard
-
-Enquanto o backend só aceita `periodo=HOJE`, a Visão Geral lê do mock (`VITE_DASHBOARD_API_URL=http://localhost:3001`), que segue o formato das respostas do backend e aceita os 5 períodos. Para passar ao backend, remova `VITE_DASHBOARD_API_URL` do `.env`: nenhum código muda. O mock serve as mesmas rotas e os mesmos parâmetros (`periodo`, `pagina`, `tamanho`), devolve `PARAMETRO_INVALIDO` para período desconhecido e aceita `?_delay=800` e `?_erro=500` para simular lentidão e falha.
-
-Campos que o backend precisa devolver para os 5 períodos (os quatro primeiros já existem em `kpis`; os demais são novos e todos podem vir `null`):
-
-| Rota | Campos |
-|---|---|
-| `kpis` | `faturamento`, `quantidadePedidos`, `variacaoPedidos`, `ticketMedio`, `ticketMedioAnterior`, `clientesAtendidos` |
-| `kpis` (novos) | `metaFaturamento` (só HOJE), `faturamentoAnterior`, `variacaoFaturamento`, `variacaoTicketMedio`, `percentualTotem`, `clientesNovos` (SEMANA), `clientesFidelizados` (MES), `membrosClube` (ANO) |
-| `tabela`, `pagamentos`, `produtos-mais-vendidos` | Mesmo formato de HOJE, calculado para o período |
+- **Períodos da Visão Geral:** as 5 abas (HOJE, ONTEM, SEMANA, MENSAL, ANUAL) estão ativas e refazem as 4 chamadas com o `periodo` escolhido. Os textos de cada período (títulos dos cartões, legendas de comparação, título e selo da tabela, filtro do ranking, mensagens de vazio) ficam em `model/constants/periodos.js`. Dos cartões, o front só formata o que a API manda; campo `null` some da legenda (ex.: sem pedidos no período anterior, não há comparação). O cartão do faturamento mostra o período anterior ("Ontem: R$ …" em HOJE) e a variação.
 
 ## Git
 
@@ -108,7 +93,7 @@ Campos que o backend precisa devolver para os 5 períodos (os quatro primeiros j
 
 ## Estado atual
 
-- Integração com o backend concluída em 04/11/2026. O mock voltou só para a Visão Geral (`mock/`, `db.example.json`, scripts `api`, `dev:all` e `db:reset`), usando o `json-server` e o `concurrently` que já estavam no `package.json`.
+- Integração com o backend concluída em 04/11/2026; os 5 períodos da Visão Geral passaram a vir da API em 09/12/2026 e o mock (`json-server`) foi removido. Não há indicadores de meta de faturamento, "via Totem", novos, fidelizados nem membros do clube: o backend não os calcula.
 - Em modo dev, o `StrictMode` dispara cada efeito duas vezes, e a primeira leva de requisições é abortada. A aba Network mostra essas requisições como canceladas (a extensão do Chrome as exibe como `503`); não são erros da API.
 - **Exceção à regra "O front não recalcula":** como o `GET /usuarios` não traz totais, a tela de Clientes calcula no front, em `model/entities/cliente.js`, os totais por cliente (`resumirCliente`, com as mesmas regras do `UsuarioService` do backend), os indicadores (`calcularIndicadores`), a busca (`filtrarClientes`) e a paginação (`paginar`). Quando o backend devolver esses dados prontos, o cálculo deve sair do front.
 - **Mesma exceção no Cardápio:** como o `GET /produtos` não pagina nem filtra, a busca, os filtros, a contagem por categoria e a paginação são feitos no front (`model/entities/produto.js`). O mesmo vale para o KL CLUB (`model/entities/recompensa.js`), já que `GET /recompensas` também não pagina nem filtra.

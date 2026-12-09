@@ -24,7 +24,7 @@ cp .env.example .env        # no Windows (PowerShell): Copy-Item .env.example .e
 npm run dev
 ```
 
-Para ver a Visão Geral com os 5 filtros (Hoje, Ontem, 7 dias, Mensal e Anual) antes de o backend aceitar `periodo`, use o mock: crie o `.env` com `VITE_DASHBOARD_API_URL=http://localhost:3001` (já vem no `.env.example`) e rode `npm run dev:all`, que sobe o mock e o front juntos. Para passar a usar o backend, remova essa linha do `.env`.
+A Visão Geral tem 5 filtros (Hoje, Ontem, Semana, Mensal e Anual), todos calculados pelo backend. Semana, mês e ano vão do início até hoje e são comparados com os mesmos dias do período anterior.
 
 Abra **http://localhost:5173** e entre com um funcionário dos dados de exemplo, por exemplo `juliana.ribeiro@klclub.com.br` com a senha `Senha@123`.
 
@@ -37,7 +37,6 @@ A tela de Clientes usa `GET /usuarios` do backend. A tela de Cardápio usa `/pro
 | Variável | Padrão | Descrição |
 | --- | --- | --- |
 | `VITE_API_URL` | `http://localhost:8080` | Endereço da API |
-| `VITE_DASHBOARD_API_URL` | o mesmo de `VITE_API_URL` | Origem só da Visão Geral; use `http://localhost:3001` para o mock |
 
 ## Scripts
 
@@ -46,9 +45,6 @@ Todos rodam dentro de `vite-project/`:
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Sobe o front (Vite) |
-| `npm run api` | Sobe o mock da Visão Geral em `http://localhost:3001` (dados do `db.json`) |
-| `npm run dev:all` | Sobe o mock e o front juntos |
-| `npm run db:reset` | Restaura o `db.json` a partir do `db.example.json` |
 | `npm run build` | Gera o build de produção em `dist/` |
 | `npm run preview` | Serve o build de produção localmente |
 | `npm run lint` | Roda o lint (oxlint) |

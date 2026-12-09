@@ -14,7 +14,7 @@ export default function ProdutosMaisVendidos({
   mensagemVazia = 'Nenhum produto vendido hoje ainda',
   onTentarNovamente,
 }) {
-  // A API devolve até 5 produtos ({ posicao, idProduto, nome, imagem, quantidadeVendida }); a tela mostra 3.
+  // A API devolve até 5 produtos ({ posicao, tipo, idProduto, idCombo, nome, imagem, quantidadeVendida }; no combo, tipo = COMBO e idProduto = null); a tela mostra 3.
   const itens = [...(bloco.data?.produtos ?? [])].sort((a, b) => a.posicao - b.posicao).slice(0, LIMITE)
 
   return (
@@ -49,7 +49,7 @@ export default function ProdutosMaisVendidos({
           ) : (
             <ol className={styles.lista}>
               {itens.map((item) => (
-                <li key={item.idProduto ?? item.posicao} className={styles.item}>
+                <li key={`${item.tipo ?? 'PRODUTO'}-${item.idCombo ?? item.idProduto ?? item.posicao}`} className={styles.item}>
                   <ProdutoImagem url={item.imagem} nome={item.nome} tamanho={48} escuro />
                   <span className={`${styles.posicao} tabular`} aria-label={`Posição ${item.posicao}`}>
                     {item.posicao}
@@ -57,6 +57,7 @@ export default function ProdutosMaisVendidos({
                   <span className={styles.nome} title={item.nome}>
                     {item.nome ?? '—'}
                   </span>
+                  {item.tipo === 'COMBO' && <span className={styles.selo}>Combo</span>}
                   <span className={`${styles.numeros} tabular`}>
                     <strong>{formatarInteiro(item.quantidadeVendida)} un</strong>
                   </span>
