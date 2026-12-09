@@ -1,0 +1,256 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titulos {
+  min-width: 0;
+}
+
+.trilha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--texto-fraco);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trilhaAtual {
+  color: var(--verde-700);
+  font-weight: 700;
+}
+
+.titulo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  margin-top: 2px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.novo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.novo {
+  border: 0;
+  background: var(--verde-600);
+  color: var(--branco);
+}
+
+.novo:hover {
+  background: var(--verde-700);
+}
+
+/* Cartão verde com o total de itens */
+.destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 24px;
+  min-width: 260px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--verde-900, #0f3d2a), var(--verde-700));
+  color: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+.destaqueRotulo {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.destaqueTexto {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.destaqueValor {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.barraFerramentas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+.grupoBotoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.botaoFerramenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.botaoFerramenta:hover {
+  background: var(--cinza-50);
+}
+
+.botaoAtivo {
+  border-color: var(--verde-500);
+  color: var(--verde-700);
+  background: var(--verde-50);
+}
+
+.contadorFiltros {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--verde-600);
+  color: var(--branco);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .titulo {
+    font-size: 22px;
+  }
+
+  .destaque {
+    width: 100%;
+    padding: 14px 16px;
+  }
+
+  .destaqueValor {
+    font-size: 22px;
+  }
+
+  .acoes > button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .grupoBotoes {
+    width: 100%;
+  }
+
+  .grupoBotoes .botaoFerramenta {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.painel {
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px;
+  list-style: none;
+  margin: 0;
+  transition: opacity 0.15s;
+}
+
+.grade > li {
+  display: flex;
+  min-width: 0;
+}
+
+.grade > li > * {
+  flex: 1;
+}
+
+.recarregando {
+  opacity: 0.6;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+@media (max-width: 1199px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    gap: 14px;
+  }
+}
+
+.destaqueExtra {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}

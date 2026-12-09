@@ -1,0 +1,309 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.linha2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.linha3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comAdorno {
+  position: relative;
+  display: block;
+}
+
+.prefixo,
+.sufixo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.prefixo {
+  left: 14px;
+  color: var(--texto-fraco);
+}
+
+.sufixo {
+  right: 14px;
+  color: #b4530a;
+}
+
+/* Duas classes para vencer o estilo comum do CampoModal, qualquer que seja a ordem do CSS. */
+.entradaPreco.entradaPreco {
+  padding-left: 40px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.entradaPontos.entradaPontos {
+  padding-right: 40px;
+  border-color: #f0c9a4;
+}
+
+.entradaPontos.entradaPontos:focus-visible {
+  border-color: var(--pontos);
+  box-shadow: 0 0 0 3px rgba(232, 117, 26, 0.25);
+}
+
+.seloClube {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--pontos-bg);
+  color: #b4530a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.imagem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.previa {
+  flex: none;
+  margin-top: 22px;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cinza-100);
+  border: 1px dashed var(--cinza-300);
+}
+
+.previa > * {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+.imagemCampo {
+  flex: 1;
+}
+
+.mensagem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-claro);
+  color: var(--danger-escuro);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--borda);
+}
+
+.status legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.radios {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde-700);
+}
+
+.tentar {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+
+/* ----- Composição do combo ----- */
+
+.composicao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--borda);
+}
+
+.composicao legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.composicaoDica {
+  clear: both;
+  margin: 0;
+  color: var(--texto-fraco);
+  font-size: 12px;
+}
+
+.linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linhaProduto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 40px;
+  align-items: start;
+  gap: 8px;
+}
+
+.remover {
+  margin-top: 26px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto-suave);
+}
+
+.remover:hover:not(:disabled) {
+  border-color: var(--danger, #c0392b);
+  color: var(--danger-escuro, #8e2a1f);
+}
+
+.remover:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.adicionar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--verde-200);
+  background: var(--verde-100);
+  color: var(--verde-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adicionar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.erroComposicao {
+  margin: 0;
+  color: var(--danger-escuro);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.referencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cinza-100);
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.referencia strong {
+  color: var(--texto);
+}
+
+.economia {
+  color: var(--verde-700);
+  font-weight: 700;
+}
+
+.acimaAvulso {
+  color: #8a5a06;
+  font-weight: 700;
+}
+
+.avisoIndisponivel {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--status-novo-bg);
+  color: #8a5a06;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.avisoIndisponivel svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+@media (max-width: 599px) {
+  .linha2,
+  .linha3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .linhaProduto {
+    grid-template-columns: minmax(0, 1fr) 72px 40px;
+  }
+}

@@ -87,9 +87,10 @@ export function tomAvatar(id) {
   return tons[Number.isFinite(n) ? Math.abs(Math.trunc(n)) % tons.length : 0]
 }
 
-/** Pedido → "2× Bauru, 1× Combo Lanche e Suco" (itens e combos). */
+/** Pedido → "2× Bauru, 1× Açaí (resgate), 1× Combo Lanche e Suco" (itens e combos). */
 export function descreverItensPedido(pedido) {
-  const itens = (pedido?.itens ?? []).map((i) => ({ nome: i.produto?.nome ?? '', quantidade: i.quantidade }))
+  // `recompensa` mantém o "(resgate)" dos itens trocados por pontos, como nas outras telas.
+  const itens = (pedido?.itens ?? []).map((i) => ({ nome: i.produto?.nome ?? '', quantidade: i.quantidade, recompensa: i.recompensa }))
   const combos = (pedido?.combos ?? []).map((c) => ({ nome: c.nome ?? '', quantidade: c.quantidade }))
   return formatarItens([...itens, ...combos])
 }
