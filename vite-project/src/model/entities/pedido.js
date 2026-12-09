@@ -54,10 +54,28 @@ export function formatarItens(itens) {
   return itens.map(formatarItem).join(', ')
 }
 
-/** {nome, quantidade} → "2× Suco Verde". */
+/** Combo do pedido → "1× Combo Café". */
+export function formatarCombo(combo) {
+  return formatarItem({ nome: combo?.nome, quantidade: combo?.quantidade })
+}
+
+/** Produtos de dentro do combo (cópia da compra) → "2 Espresso, 1 Pão de Queijo". */
+export function descreverComposicao(combo) {
+  return (combo?.produtos ?? []).map((p) => `${ehNumero(p?.quantidade) ? p.quantidade : 1} ${p?.nome ?? ''}`.trim()).join(', ')
+}
+
+/** Itens e combos do pedido numa linha: "2× Suco Verde, 1× Combo Fit". */
+export function formatarItensEcombos(pedido) {
+  const itens = (pedido?.itens ?? []).map(formatarItem)
+  const combos = (pedido?.combos ?? []).map(formatarCombo)
+  return [...itens, ...combos].join(', ')
+}
+
+/** {nome, quantidade, recompensa} → "2× Suco Verde" ou "1× Suco Verde (resgate)" (trocado por pontos). */
 export function formatarItem(item) {
   const quantidade = ehNumero(item?.quantidade) ? item.quantidade : 1
-  return `${quantidade}× ${item?.nome ?? ''}`.trim()
+  const resgate = item?.recompensa === true ? ' (resgate)' : ''
+  return `${quantidade}× ${item?.nome ?? ''}${resgate}`.trim()
 }
 
 // A API devolve datas sem fuso ("2026-11-02T14:07:00"), sempre no horário de São Paulo.

@@ -123,3 +123,12 @@
   display: flex;
   gap: 8px;
 }
+
+/* Produtos de dentro do combo, em linha menor abaixo do nome */
+.composicao {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--texto-suave);
+  opacity: 0.85;
+}

@@ -3,7 +3,6 @@ dist
 dist-ssr
 .env
 *.local
-db.json
 .idea
 .vscode
 Dockerfile

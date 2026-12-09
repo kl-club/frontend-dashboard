@@ -1,7 +1,6 @@
 import {
   formatarInteiro,
   formatarMoeda,
-  formatarPercentual,
   formatarVariacaoFina,
 } from '../../../model/entities/pedido.js'
 import EstadoBloco from '../EstadoBloco/EstadoBloco.jsx'
@@ -31,8 +30,6 @@ function linhaAnterior(rotulo, valor, variacao) {
 function apoioFaturamento(dados, textos) {
   const variacao = formatarVariacaoFina(dados?.variacaoFaturamento)
   switch (textos.apoioFaturamento) {
-    case 'meta':
-      return ehNumero(dados?.metaFaturamento) ? `Meta: ${formatarMoeda(dados.metaFaturamento)}` : null
     case 'anterior':
       return linhaAnterior(textos.rotuloAnterior, dados?.faturamentoAnterior, dados?.variacaoFaturamento)
     case 'variacao':
@@ -45,21 +42,11 @@ function apoioFaturamento(dados, textos) {
   }
 }
 
-/** "83% via Totem • 126 novos". Partes ausentes (null) ficam de fora. */
-function apoioClientes(dados, textos) {
-  const partes = []
-  if (ehNumero(dados?.percentualTotem)) partes.push(`${formatarPercentual(dados.percentualTotem)} via Totem`)
-  const extra = textos.extraClientes
-  if (extra && ehNumero(dados?.[extra.campo])) partes.push(`${formatarInteiro(dados[extra.campo])} ${extra.rotulo}`)
-  return partes.length > 0 ? partes.join(' • ') : null
-}
-
 /**
  * Monta os 4 cartões a partir do retorno de GET /pedidos/dashboard/kpis, só formatando (sem recalcular):
  * { faturamento, quantidadePedidos, variacaoPedidos, ticketMedio, ticketMedioAnterior, clientesAtendidos }
- * mais, por período e quando existirem: metaFaturamento, faturamentoAnterior, variacaoFaturamento,
- * variacaoTicketMedio, percentualTotem, clientesNovos, clientesFidelizados e membrosClube.
- * Todos os campos além dos quatro valores principais podem vir null.
+ * mais faturamentoAnterior, variacaoFaturamento e variacaoTicketMedio.
+ * Os campos de comparação podem vir null (período anterior sem pedidos).
  * Os títulos e as legendas de cada período ficam em `periodo.kpis` (periodos.js).
  */
 function montarCartoes(dados, periodo) {
@@ -77,7 +64,7 @@ function montarCartoes(dados, periodo) {
       titulo: textos.tituloFaturamento,
       valor: formatarMoeda(dados?.faturamento ?? 0),
       apoio: apoioFaturamento(dados, textos),
-      tomApoio: textos.apoioFaturamento === 'meta' ? 'neutro' : tomDaVariacao(dados?.variacaoFaturamento),
+      tomApoio: tomDaVariacao(dados?.variacaoFaturamento),
     },
     {
       id: 'pedidos',
@@ -101,7 +88,6 @@ function montarCartoes(dados, periodo) {
       icone: 'clientes',
       titulo: 'Clientes atendidos',
       valor: plural(dados?.clientesAtendidos ?? 0, 'cliente', 'clientes'),
-      apoio: apoioClientes(dados, textos),
     },
   ]
 }

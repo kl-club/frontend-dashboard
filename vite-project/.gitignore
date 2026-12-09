@@ -23,6 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 
-# Mock local (gerado a partir do db.example.json)
-db.json
 .env

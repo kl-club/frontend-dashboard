@@ -3,7 +3,7 @@ import {
   formatarCodigo,
   formatarDataHora,
   formatarInteiro,
-  formatarItens,
+  formatarItensEcombos,
   formatarMoeda,
   formatarPontos,
   formatarTelefone,
@@ -45,7 +45,7 @@ function SegundaLinhaCliente({ pedido }) {
  */
 function Linha({ pedido }) {
   const cancelado = pedido.statusPedido === STATUS.CANCELADO
-  const itens = formatarItens(pedido.itens)
+  const itens = formatarItensEcombos(pedido)
   const nomeCliente = pedido.usuario?.nome
   return (
     <tr className={`${styles.linha} ${cancelado ? styles.cancelado : ''}`}>

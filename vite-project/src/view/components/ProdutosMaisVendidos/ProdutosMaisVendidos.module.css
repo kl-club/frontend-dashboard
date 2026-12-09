@@ -77,3 +77,15 @@
   line-height: 22px;
   font-weight: 800;
 }
+
+/* Selo "Combo" ao lado do nome no ranking */
+.selo {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
