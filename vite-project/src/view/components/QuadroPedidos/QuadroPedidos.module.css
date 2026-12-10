@@ -12,6 +12,7 @@
 .novo {
   --cor: var(--status-novo);
   --cor-bg: var(--status-novo-bg);
+  --cor-texto: var(--status-novo-texto);
 }
 .preparo {
   --cor: var(--status-preparo);
@@ -64,7 +65,7 @@
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--superficie);
-  color: var(--cor);
+  color: var(--cor-texto, var(--cor));
   font-size: 12px;
   font-weight: 800;
   text-align: center;

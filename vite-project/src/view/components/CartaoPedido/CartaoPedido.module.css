@@ -53,7 +53,7 @@
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--status-novo);
+  color: var(--status-novo-texto);
   white-space: nowrap;
 }
 
