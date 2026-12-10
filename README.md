@@ -24,11 +24,11 @@ cp .env.example .env        # no Windows (PowerShell): Copy-Item .env.example .e
 npm run dev
 ```
 
-A Visão Geral tem 5 filtros (Hoje, Ontem, Semana, Mensal e Anual), todos calculados pelo backend. Semana, mês e ano vão do início até hoje e são comparados com os mesmos dias do período anterior.
-
 Abra **http://localhost:5173** e entre com um funcionário dos dados de exemplo, por exemplo `juliana.ribeiro@klclub.com.br` com a senha `Senha@123`.
 
-Telas: `/login`, `/dashboard`, `/pedidos/hoje`, `/pedidos/historico`, `/clientes`, `/cardapio` e `/club`.
+Telas: `/login`, `/dashboard`, `/pedidos/hoje`, `/pedidos/historico`, `/clientes`, `/cardapio`, `/combos` e `/club`.
+
+A Visão Geral tem 5 filtros (Hoje, Ontem, Semana, Mensal e Anual), todos calculados pelo backend. Semana, mês e ano vão do início até hoje e são comparados com os mesmos dias do período anterior.
 
 A tela de Clientes usa `GET /usuarios` do backend. A tela de Cardápio usa `/produtos` e `/categorias` (listar, cadastrar, editar e ligar/desligar a disponibilidade dos produtos; listar e criar categorias). A tela de Combos usa `/combos` (listar, cadastrar, editar a composição e ativar/desativar), `/produtos` e `/categorias`. A tela do KL CLUB usa `/recompensas` (listar, cadastrar, editar e ativar/desativar os prêmios trocados por pontos) e `/produtos` para escolher o produto do prêmio.
 
