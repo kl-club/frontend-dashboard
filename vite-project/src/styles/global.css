@@ -34,6 +34,7 @@
 
   /* Tokens semânticos de status (quadro de pedidos) */
   --status-novo: #d98a0b;
+  --status-novo-texto: #b45309; /* âmbar escuro para texto: 4,5:1 ou mais nos fundos claros (WCAG 1.4.3) */
   --status-novo-bg: #fff6e5;
   --status-preparo: #2f6fd6;
   --status-preparo-bg: #eaf1fd;
@@ -45,7 +46,7 @@
   --pagar-balcao-bg: #e8f5f6;
 
   /* Pontos e cancelado */
-  --pontos: #e8751a;
+  --pontos: #c2410c; /* laranja queimado: texto branco sobre ele chega a 5,2:1 (WCAG 1.4.3) */
   --pontos-bg: #fff0e3;
   --cancelado-bg: #fff5f5;
 

@@ -47,6 +47,7 @@ Regras de dependência: a View não importa `axios` nem services; o ViewModel n�
 - **O front não recalcula:** KPIs, percentuais, pontos, ranking e próximo status vêm da API. O front só formata.
 - **Idioma:** código, nomes e textos em português, exceto termos técnicos de React.
 - **Estilo:** CSS Modules por componente; tokens em `styles/global.css`.
+- **Contraste (WCAG 1.4.3):** texto pequeno precisa de 4,5:1. Por isso `--pontos` é `#c2410c` (texto branco sobre ele: 5,2:1) e o âmbar dos pedidos novos tem uma variante para texto, `--status-novo-texto` (`#b45309`), usada no "Há X min" e no contador da coluna Novos; o `--status-novo` (`#d98a0b`) fica só para bordas e pontos. Confira o contraste antes de criar uma cor de texto nova.
 - **Documentação:** mantenha este `AGENTS.md` e o `README.md` da raiz atualizados a cada mudança, na mesma alteração do código.
 
 ## Contrato com a API
